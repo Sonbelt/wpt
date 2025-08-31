@@ -1,0 +1,175 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "./tools/wptrunner/venv/bin/python",
+    "python.linting.enabled": true,
+    "python.linting.pylintEnabled": true,
+    "python.linting.flake8Enabled": true,
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": false,
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "files.associations": {
+      "*.tentative.html": "html",
+      "*.tentative.js": "javascript",
+      "*.tentative.any.js": "javascript",
+      "*.worker.js": "javascript",
+      "*.any.js": "javascript",
+      "*.window.js": "javascript",
+      "*.serviceworker.js": "javascript"
+    },
+    "github.copilot.enable": {
+      "*": true,
+      "yaml": true,
+      "plaintext": true,
+      "markdown": true,
+      "javascript": true,
+      "html": true,
+      "css": true,
+      "python": true
+    },
+    "github.copilot.editor.enableAutoCompletions": true,
+    "github.copilot.advanced": {
+      "debug.overrideEngine": "codex",
+      "debug.testOverrideProxyUrl": "",
+      "debug.showScores": false
+    },
+    "github.copilot.chat.welcomeMessage": "never",
+    "emmet.includeLanguages": {
+      "javascript": "html"
+    },
+    "[javascript]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.formatOnSave": true
+    },
+    "[html]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.formatOnSave": true
+    },
+    "[css]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.formatOnSave": true
+    },
+    "[python]": {
+      "editor.formatOnSave": true,
+      "editor.defaultFormatter": "ms-python.black-formatter"
+    },
+    "[markdown]": {
+      "editor.formatOnSave": true,
+      "editor.wordWrap": "on"
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/bower_components": true,
+      "**/.git": true,
+      "**/tools/wptrunner/**/*.pyc": true,
+      "**/tools/wptrunner/venv": true,
+      "**/MANIFEST.json": true
+    },
+    "files.exclude": {
+      "**/.git": true,
+      "**/.DS_Store": true,
+      "**/Thumbs.db": true,
+      "**/tools/wptrunner/**/*.pyc": true,
+      "**/tools/wptrunner/venv": true
+    },
+    "html.format.indentInnerHtml": true,
+    "html.format.wrapLineLength": 80,
+    "css.format.spaceAroundSelectorSeparator": true,
+    "javascript.format.semicolons": "ignore",
+    "javascript.preferences.quoteStyle": "double",
+    "typescript.preferences.quoteStyle": "double"
+  },
+  "extensions": {
+    "recommendations": [
+      "GitHub.copilot",
+      "GitHub.copilot-chat",
+      "ms-python.python",
+      "ms-python.black-formatter",
+      "esbenp.prettier-vscode",
+      "bradlc.vscode-tailwindcss",
+      "formulahendry.auto-rename-tag",
+      "christian-kohler.path-intellisense",
+      "ms-vscode.vscode-json",
+      "DavidAnson.vscode-markdownlint"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "WPT Lint",
+        "type": "shell",
+        "command": "python",
+        "args": ["wpt", "lint"],
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "presentation": {
+          "echo": true,
+          "reveal": "always",
+          "focus": false,
+          "panel": "shared"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "WPT Serve",
+        "type": "shell",
+        "command": "python",
+        "args": ["wpt", "serve"],
+        "group": "build",
+        "presentation": {
+          "echo": true,
+          "reveal": "always",
+          "focus": false,
+          "panel": "dedicated"
+        },
+        "isBackground": true,
+        "problemMatcher": []
+      },
+      {
+        "label": "WPT Manifest",
+        "type": "shell",
+        "command": "python",
+        "args": ["wpt", "manifest"],
+        "group": "build",
+        "presentation": {
+          "echo": true,
+          "reveal": "always",
+          "focus": false,
+          "panel": "shared"
+        },
+        "problemMatcher": []
+      }
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Python: Current File",
+        "type": "python",
+        "request": "launch",
+        "program": "${file}",
+        "console": "integratedTerminal",
+        "justMyCode": true
+      },
+      {
+        "name": "WPT Run Chrome",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/wpt.py",
+        "args": ["run", "chrome", "${file}"],
+        "console": "integratedTerminal",
+        "cwd": "${workspaceFolder}"
+      }
+    ]
+  }
+}
