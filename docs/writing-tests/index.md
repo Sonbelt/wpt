@@ -36,6 +36,7 @@ There's also a load of [general guidelines](general-guidelines) that apply to al
    wdspec
    test-templates
    github-intro
+   github-copilot-guide
 ```
 
 ## Test Type
